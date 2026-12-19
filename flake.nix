@@ -2,12 +2,8 @@
   description = "Typst environment for Formalizing Codensity Transformation with Category Theory";
 
   inputs = {
-    nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-unstable";
-    };
-    flake-utils = {
-      url = "github:numtide/flake-utils";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
   };
 
   outputs =
@@ -23,12 +19,12 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          buildInputs = [
-            pkgs.typst
-            pkgs.typstyle
-            pkgs.tinymist
-
-            pkgs.just
+          buildInputs = with pkgs; [
+            typst
+            typstyle
+            tinymist
+            just
+            agda
           ];
         };
       }
